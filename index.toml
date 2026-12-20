@@ -1,0 +1,16 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/fabric-api.pw.toml"
+hash = "95e481b7c81806316933e1f712c1090e3d52ed7677424d7b5ba1d72c75e53779"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "cbbe3c8d80116e91870acafc54a45e186ad66a115d8f5c036b92624c4d1e7144"
+metafile = true
+
+[[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "cd60e92d33ff08bdaa2fc0e5cec619371b003522c7967a924a1a5f7a5c1e7895"
+metafile = true

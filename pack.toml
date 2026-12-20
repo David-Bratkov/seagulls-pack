@@ -1,0 +1,12 @@
+name = "Community Server"
+version = "2026.12.20-0647"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "bf425055a106f965822cdf5b7903d9a388d213b0980cba020326fac5e8c0095e"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "26.3"
