@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Seagulls SMP</title>
+<meta name="description" content="How to install the Seagulls SMP Minecraft pack with Prism Launcher.">
+<link rel="icon" href="seagulls.png">
+<link rel="preload" href="assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Colours and the beach come from the server icon (draw-icon.py, draw-scene.py). */
+@font-face { font-family:Pixelify; src:url(assets/pixelify.woff2) format("woff2"); font-weight:600; font-display:swap }
+@font-face { font-family:Atkinson; src:url(assets/atkinson.woff2) format("woff2"); font-weight:400 700; font-display:swap }
+:root {
+  color-scheme:light;
+  --sky:#6db7ea; --sand:#e6d9a2; --sand-dark:#cbbb7c; --ink:#1c2024; --sea:#1d5a9b; --sea-deep:#164678; --white:#fff;
+  --head:Pixelify,ui-monospace,monospace; --body:Atkinson,system-ui,sans-serif;
+  --u:10px; /* one drawn pixel */
+}
+*,*::before,*::after { box-sizing:border-box }
+html,body { overflow-x:clip }
+body { margin:0; background:var(--sand); color:var(--ink); font:400 1.125rem/1.55 var(--body) }
+h1,h2,h3,p,ol { margin:0; padding:0 }
+h1,h2,h3 { font-family:var(--head); font-weight:600; line-height:1.1; text-wrap:balance; overflow-wrap:break-word; min-width:0 }
+.wrap { width:min(100% - 2.5rem,66rem); margin-inline:auto }
+a { color:var(--sea-deep); text-underline-offset:.18em }
+a:hover { text-decoration-thickness:2px }
+:focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+
+.beach { background:var(--sky) url(assets/beach.png) 50% 100% / calc(128*var(--u)) auto repeat-x; image-rendering:pixelated }
+.beach .wrap { display:flex; justify-content:space-between; gap:2rem; min-height:calc(46*var(--u)) }
+.hello { padding:4.5rem 0 calc(10*var(--u)); max-width:33rem }
+h1 { font-size:clamp(3.25rem,8vw,5.75rem); line-height:.95 }
+.hello p { margin-top:1.25rem; font-size:1.3rem; line-height:1.45 }
+.gull { width:calc(32*var(--u)); height:calc(32*var(--u)); align-self:flex-end; flex:none; image-rendering:pixelated }
+
+main { display:grid; grid-template-columns:minmax(0,1fr) 19rem; gap:3rem 5rem; padding-block:2.5rem 5rem }
+.notice { grid-column:1/-1; max-width:44rem; font-weight:700 }
+h2 { font-size:2.25rem }
+ol { list-style:none; counter-reset:n; margin-top:1.75rem }
+ol li { counter-increment:n; display:grid; grid-template-columns:3.25rem minmax(0,1fr); padding-bottom:2.5rem }
+ol li::before { content:counter(n); font:600 2.75rem/.8 var(--head); color:var(--sea) }
+h3 { font-size:1.5rem }
+li p { margin-top:.5rem; max-width:34rem }
+.btn { display:inline-block; margin-top:1rem; padding:.8rem 1.25rem; border:0; background:var(--sea); color:var(--white); font:700 1.125rem/1.2 var(--body); text-decoration:none; cursor:pointer; box-shadow:0 5px 0 var(--sea-deep) }
+.btn:hover { background:var(--sea-deep) }
+.btn:active { transform:translateY(5px); box-shadow:none }
+code { font:700 1em/1.4 var(--body); overflow-wrap:anywhere; user-select:all }
+aside section + section { margin-top:2.5rem }
+aside h2 { font-size:1.5rem }
+aside p { margin-top:.5rem }
+.addr { font-size:1.2rem }
+@media (max-width:56rem) {
+  :root { --u:6px }
+  .beach .wrap { display:block; min-height:0 }
+  .hello { padding:3rem 0 1rem; max-width:none }
+  .gull { display:block; margin-left:auto }
+  main { grid-template-columns:minmax(0,1fr); padding-block:2rem 3.5rem }
+}
+</style>
+</head>
+<body>
+<header class="beach">
+<div class="wrap">
+<div class="hello">
+<h1>Seagulls SMP</h1>
+<p>Survival Minecraft on hard, with voice chat. Set it up once and it updates itself.</p>
+</div>
+<img class="gull" src="assets/gull.png" alt="" width="320" height="320">
+</div>
+</header>
+<main class="wrap">
+<p class="notice">The server isn't open yet. You can do steps 1 and 2 now, but step 3 won't connect until it opens.</p>
+<div>
+<h2>How to install it</h2>
+<ol>
+<li><div><h3>Get Prism Launcher</h3>
+<p><a href="https://prismlauncher.org/download/">Download Prism</a>, open it, and sign in with the Microsoft account you bought Minecraft on. It has to be Java Edition.</p></div></li>
+<li><div><h3>Add the pack to Prism</h3>
+<p>Your browser will ask if it can open Prism. Say yes, then press OK in Prism.</p>
+<a class="btn" id="install" href="Seagulls-Server.zip">Install in Prism</a>
+<p>If nothing happens, <a href="Seagulls-Server.zip" download>download the zip</a> and drag it onto the Prism window.</p></div></li>
+<li><div><h3>Press Launch</h3>
+<p>The first launch downloads the game, so it takes a while. After that it puts you straight on the server. Press V in game to set up your mic.</p></div></li>
+</ol>
+</div>
+<aside>
+<section>
+<h2>Getting let in</h2>
+<p>There's a whitelist. Send a mod your Minecraft username before you try to join.</p>
+</section>
+<section>
+<h2>What's in the pack</h2>
+<p>Minecraft 26.3 with <a href="https://modrinth.com/mod/simple-voice-chat">Simple Voice Chat</a>, <a href="https://modrinth.com/mod/sodium">Sodium</a> for better frame rates, and the <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> they run on.</p>
+</section>
+<section>
+<h2>Don't want mods?</h2>
+<p>Regular Minecraft 26.3 works too, just without voice chat. Add this server:</p>
+<p class="addr"><code id="addr">minecraft.seagulls.stream</code></p>
+<button class="btn" id="copy" type="button">Copy address</button>
+</section>
+</aside>
+</main>
+<script>
+// Without JavaScript the button simply downloads the zip.
+const zip = new URL("Seagulls-Server.zip", location.href).href;
+document.getElementById("install").href = "prismlauncher://import?url=" + encodeURIComponent(zip);
+document.getElementById("copy").onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(document.getElementById("addr").textContent); b.textContent = "Copied"; }
+  catch { b.textContent = "Select it to copy"; }
+  setTimeout(() => b.textContent = "Copy address", 2500);
+};
+</script>
+</body>
+</html>
