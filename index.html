@@ -40,17 +40,18 @@ h1 { font-size:clamp(3.25rem,8vw,5.75rem); line-height:.95 }
 main { padding-block:3rem 4rem }
 .closed { max-width:40rem; margin-bottom:2.5rem; font-weight:700 }
 ol { list-style:none; counter-reset:n; max-width:40rem }
-li { counter-increment:n; display:grid; grid-template-columns:3.25rem minmax(0,1fr); padding-bottom:2.25rem }
-li::before { content:counter(n); font:600 2.75rem/.8 var(--head); color:var(--sea) }
+ol li { counter-increment:n; display:grid; grid-template-columns:3.25rem minmax(0,1fr); padding-bottom:2.25rem }
+ol li::before { content:counter(n); font:600 2.75rem/.8 var(--head); color:var(--sea) }
 h2 { font-size:1.75rem }
-li p { margin-top:.4rem }
+ol li p { margin-top:.4rem }
 .btn { display:inline-block; margin-top:.9rem; padding:.8rem 1.25rem; border:0; background:var(--sea); color:var(--white); font:700 1.125rem/1.2 var(--body); text-decoration:none; cursor:pointer; box-shadow:0 5px 0 var(--sea-deep) }
 .btn:hover { background:var(--sea-deep) }
 .btn:active { transform:translateY(5px); box-shadow:none }
 .plain { max-width:40rem; margin-top:1.75rem }
 .plain h2 { font-size:1.4rem }
 .plain p { margin-top:.3rem }
-.small { max-width:40rem; margin-top:2.25rem; font-size:1rem }
+.plain ul { margin:.3rem 0 .8rem; padding-left:1.25rem }
+.plain li { margin-top:.3rem }
 code { font:700 1em/1.4 var(--body); overflow-wrap:anywhere; user-select:all }
 @media (max-width:56rem) {
   :root { --u:6px }
@@ -73,7 +74,7 @@ code { font:700 1em/1.4 var(--body); overflow-wrap:anywhere; user-select:all }
 </header>
 <main class="wrap">
 <!-- Hidden until the server goes invite only (the time set in open-week.json on the VM). -->
-<p class="closed" id="closed" data-from="2027-01-06T14:00:00Z" hidden>The server is invite only now. New here? Ask a mod to add you.</p>
+<p class="closed" id="closed" data-from="2027-01-06T14:00:00Z" hidden>The server is invite only now. Ask a mod to add you.</p>
 <ol>
 <li><div><h2>Get Prism Launcher</h2>
 <p><a href="https://prismlauncher.org/download/">Download it</a> and sign in. You need Minecraft Java Edition.</p></div></li>
@@ -83,14 +84,22 @@ code { font:700 1em/1.4 var(--body); overflow-wrap:anywhere; user-select:all }
 <p>That's it, you're in.</p></div></li>
 </ol>
 <section class="plain">
-<h2>Install it by hand</h2>
-<p><a href="Seagulls%20SMP.zip" download>Download the pack</a>. In Prism, click Add Instance, then Import, pick the file you downloaded, and press OK.</p>
+<h2>The mod pack is optional</h2>
+<p>You can join with regular Minecraft 26.3. Add <code>minecraft.seagulls.stream</code> to your server list. The pack adds voice chat.</p>
 </section>
 <section class="plain">
-<h2>No voice chat?</h2>
-<p>Skip the pack and join <code>minecraft.seagulls.stream</code> from regular Minecraft 26.3.</p>
+<h2>Using a different launcher</h2>
+<p>Make a Minecraft 26.3 instance with <a href="https://fabricmc.net/use/installer/">Fabric</a>, then add the mods below.</p>
 </section>
-<p class="small">Building your own pack? Use Minecraft 26.3 with <a href="https://fabricmc.net/use/installer/">Fabric</a>, and add <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a>. That's all you need.</p>
+<section class="plain">
+<h2>Mods in the pack</h2>
+<ul>
+<li><a href="https://modrinth.com/mod/simple-voice-chat">Simple Voice Chat</a>: the voice chat. Requires Fabric Loader 0.19.3 or newer.</li>
+<li><a href="https://modrinth.com/mod/sodium">Sodium</a>: better frame rate. Optional.</li>
+<li><a href="https://modrinth.com/mod/fabric-api">Fabric API</a>: used by many other Fabric mods. Optional.</li>
+</ul>
+<p>You can also <a href="Seagulls%20SMP.zip" download>download the pack file</a> and import it into Prism yourself.</p>
+</section>
 </main>
 <script>
 // Without JavaScript the button simply downloads the zip.
