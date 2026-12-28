@@ -74,7 +74,7 @@ aside p { margin-top:.5rem }
 </header>
 <main class="wrap">
 <!-- Open week end time, from open-week.sh. After it passes, the page switches to invite only by itself. -->
-<p class="notice" id="notice" data-until="2027-01-04T01:42:00Z">Open to everyone until January 3 at 5:42 PM Pacific. Join before then and you keep your spot. After that it's invite only.</p>
+<p class="notice" id="notice" data-until="2027-01-04T08:00:00Z">Open to everyone until <span id="end">Sunday, January 3 at 11:59 PM Pacific</span>. Join before then and you keep your spot. After that it's invite only.</p>
 <div>
 <h2>How to install it</h2>
 <ol>
@@ -106,7 +106,11 @@ aside p { margin-top:.5rem }
 </aside>
 </main>
 <script>
-if (Date.now() > Date.parse(document.getElementById("notice").dataset.until)) {
+const until = Date.parse(document.getElementById("notice").dataset.until);
+// Show the last open minute in the visitor's own time zone, so "midnight" can't be read as the wrong day.
+const show = o => new Intl.DateTimeFormat("en-US", o).format(until - 60000);
+document.getElementById("end").textContent = show({ weekday: "long", month: "long", day: "numeric" }) + " at " + show({ hour: "numeric", minute: "2-digit", timeZoneName: "short" }) + " (your time)";
+if (Date.now() >= until) {
   document.getElementById("notice").textContent = "The server is invite only now. If you joined during the open week, you're still in.";
   document.getElementById("entry").textContent = "There's a whitelist. Send a mod your Minecraft username before you try to join.";
 }
