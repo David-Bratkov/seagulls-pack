@@ -74,7 +74,7 @@ aside p { margin-top:.5rem }
 </header>
 <main class="wrap">
 <!-- Open week end time, from open-week.sh. After it passes, the page switches to invite only by itself. -->
-<p class="notice" id="notice" data-until="2027-01-04T07:00:00Z">Open to everyone until <span id="end">Sunday, January 3 at 11:00 PM Pacific</span>. Join before then and you keep your spot. After that it's invite only.</p>
+<p class="notice" id="notice" data-until="2027-01-06T14:00:00Z">Open to everyone until <span id="end">Wednesday, January 6 at 6:00 AM Pacific</span>. Join before then and you keep your spot. After that it's invite only.</p>
 <div>
 <h2>How to install it</h2>
 <ol>
@@ -91,7 +91,7 @@ aside p { margin-top:.5rem }
 <aside>
 <section>
 <h2>Getting let in</h2>
-<p id="entry">You don't need an invite during the open week. Joining once puts you on the whitelist for good.</p>
+<p id="entry">You don't need an invite while it's open to everyone. Joining once puts you on the whitelist for good.</p>
 </section>
 <section>
 <h2>What's in the pack</h2>
@@ -111,7 +111,7 @@ const until = Date.parse(document.getElementById("notice").dataset.until);
 const show = o => new Intl.DateTimeFormat("en-US", o).format(until);
 document.getElementById("end").textContent = show({ weekday: "long", month: "long", day: "numeric" }) + " at " + show({ hour: "numeric", minute: "2-digit", timeZoneName: "short" }) + " (your time)";
 if (Date.now() >= until) {
-  document.getElementById("notice").textContent = "The server is invite only now. If you joined during the open week, you're still in.";
+  document.getElementById("notice").textContent = "The server is invite only now. If you joined while it was open to everyone, you're still in.";
   document.getElementById("entry").textContent = "There's a whitelist. Send a mod your Minecraft username before you try to join.";
 }
 // Without JavaScript the button simply downloads the zip.
