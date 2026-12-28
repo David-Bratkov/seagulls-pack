@@ -1,5 +1,5 @@
-name = "Seagulls Server"
-version = "2026.12.20-0711"
+name = "Seagulls SMP"
+version = "2026.12.28-0337"
 pack-format = "packwiz:1.1.0"
 
 [index]
