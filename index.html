@@ -47,7 +47,10 @@ li p { margin-top:.4rem }
 .btn { display:inline-block; margin-top:.9rem; padding:.8rem 1.25rem; border:0; background:var(--sea); color:var(--white); font:700 1.125rem/1.2 var(--body); text-decoration:none; cursor:pointer; box-shadow:0 5px 0 var(--sea-deep) }
 .btn:hover { background:var(--sea-deep) }
 .btn:active { transform:translateY(5px); box-shadow:none }
-.plain { max-width:40rem; margin-top:.5rem }
+.plain { max-width:40rem; margin-top:1.75rem }
+.plain h2 { font-size:1.4rem }
+.plain p { margin-top:.3rem }
+.small { max-width:40rem; margin-top:2.25rem; font-size:1rem }
 code { font:700 1em/1.4 var(--body); overflow-wrap:anywhere; user-select:all }
 @media (max-width:56rem) {
   :root { --u:6px }
@@ -79,8 +82,15 @@ code { font:700 1em/1.4 var(--body); overflow-wrap:anywhere; user-select:all }
 <li><div><h2>Press Launch</h2>
 <p>That's it, you're in.</p></div></li>
 </ol>
-<p class="plain">No mods? Join <code>minecraft.seagulls.stream</code> from Minecraft 26.3.</p>
-<p class="plain">Button not working? <a href="Seagulls%20SMP.zip" download>Download the pack</a> and drag it into Prism.</p>
+<section class="plain">
+<h2>Install it by hand</h2>
+<p><a href="Seagulls%20SMP.zip" download>Download the pack</a>. In Prism, click Add Instance, then Import, pick the file you downloaded, and press OK.</p>
+</section>
+<section class="plain">
+<h2>No voice chat?</h2>
+<p>Skip the pack and join <code>minecraft.seagulls.stream</code> from regular Minecraft 26.3.</p>
+</section>
+<p class="small">Why this pack? It has the voice chat version our server uses, runs smoother, and updates itself. You can use your own pack if you want, as long as it's for Minecraft 26.3 and doesn't add new blocks or items. Add <a href="https://modrinth.com/plugin/simple-voice-chat">Simple Voice Chat</a> to it if you want to talk.</p>
 </main>
 <script>
 // Without JavaScript the button simply downloads the zip.
