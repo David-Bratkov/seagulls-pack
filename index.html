@@ -73,7 +73,8 @@ aside p { margin-top:.5rem }
 </div>
 </header>
 <main class="wrap">
-<p class="notice">The server isn't open yet. You can do steps 1 and 2 now, but step 3 won't connect until it opens.</p>
+<!-- Open week end time, from open-week.sh. After it passes, the page switches to invite only by itself. -->
+<p class="notice" id="notice" data-until="2027-01-04T01:42:00Z">Open to everyone until January 3 at 5:42 PM Pacific. Join before then and you keep your spot. After that it's invite only.</p>
 <div>
 <h2>How to install it</h2>
 <ol>
@@ -90,7 +91,7 @@ aside p { margin-top:.5rem }
 <aside>
 <section>
 <h2>Getting let in</h2>
-<p>There's a whitelist. Send a mod your Minecraft username before you try to join.</p>
+<p id="entry">You don't need an invite during the open week. Joining once puts you on the whitelist for good.</p>
 </section>
 <section>
 <h2>What's in the pack</h2>
@@ -105,6 +106,10 @@ aside p { margin-top:.5rem }
 </aside>
 </main>
 <script>
+if (Date.now() > Date.parse(document.getElementById("notice").dataset.until)) {
+  document.getElementById("notice").textContent = "The server is invite only now. If you joined during the open week, you're still in.";
+  document.getElementById("entry").textContent = "There's a whitelist. Send a mod your Minecraft username before you try to join.";
+}
 // Without JavaScript the button simply downloads the zip.
 const zip = new URL("Seagulls-Server.zip", location.href).href;
 document.getElementById("install").href = "prismlauncher://import?url=" + encodeURIComponent(zip);
